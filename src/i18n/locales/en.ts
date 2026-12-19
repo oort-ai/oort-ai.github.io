@@ -46,7 +46,7 @@ export const en: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif?v=2',
+        src: '/assets/demo-tour.gif?v=3',
         title: 'Full Feature Tour (Animated)',
         caption: 'Streaming interactive cards, clicking diagram nodes, browsing Memory Notebook & My Bots, switching to Workbench, and reviewing Plan v1.',
       },

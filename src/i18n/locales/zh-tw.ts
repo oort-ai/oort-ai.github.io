@@ -46,7 +46,7 @@ export const zhTw: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif?v=2',
+        src: '/assets/demo-tour.gif?v=3',
         title: '實機動態示範',
         caption: '從 Everyday 模式串流生成互動卡片、點擊圖表節點、檢視 Memory Notebook 與 My Bots，到切換 Workbench 並審閱 Plan v1。',
       },
