@@ -1,0 +1,86 @@
+---
+import type { Translation } from '../i18n';
+
+interface Props {
+  t: Translation;
+}
+
+const { t } = Astro.props;
+const buildCmd = `git clone https://github.com/Asutorufa/oort.git
+cd oort && (cd web && npm install && npm run build)
+cargo run --release -p oort-server --features embed-web`;
+---
+
+<section id="install" class="plate-reveal border-t-2 border-[var(--ink)] pt-10 pb-14 sm:pt-14 sm:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-end">
+    <div class="lg:col-span-7 space-y-2">
+      <div class="text-xs font-mono-spec tracking-widest uppercase text-[var(--vermilion)]">
+        {t.install.kicker}
+      </div>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
+        {t.install.title}
+      </h2>
+    </div>
+    <div class="lg:col-span-5 space-y-1">
+      <p class="text-sm leading-relaxed text-[var(--ink-muted)]">{t.install.intro}</p>
+      <p class="text-xs font-mono-spec opacity-70">{t.install.req}</p>
+    </div>
+  </div>
+
+  <!-- Command Block -->
+  <div class="border border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)] mb-6">
+    <div class="px-4 py-2.5 border-b border-white/15 flex items-center justify-between text-xs font-mono-spec">
+      <span class="opacity-75">{t.install.step1Title}</span>
+      <button
+        type="button"
+        id="copy-build-btn"
+        data-copy={t.install.copy}
+        data-copied={t.install.copied}
+        class="px-2.5 py-1 border border-white/30 hover:border-white transition-colors cursor-pointer"
+      >
+        {t.install.copy}
+      </button>
+    </div>
+    <pre id="build-cmd-pre" class="p-4 sm:p-5 text-xs sm:text-sm font-mono-spec overflow-x-auto leading-relaxed m-0"><code>{buildCmd}</code></pre>
+  </div>
+
+  <!-- Next steps & notes -->
+  <div class="grid grid-cols-1 md:grid-cols-2 border border-[var(--ink)] bg-[var(--paper-elevated)] mb-4">
+    <div class="p-5 sm:p-6 space-y-2 md:border-r border-[var(--ink-hairline)]">
+      <div class="text-xs font-mono-spec text-[var(--vermilion)] font-semibold">{t.install.step2Title}</div>
+      <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">{t.install.step2Desc}</p>
+    </div>
+    <div class="p-5 sm:p-6 space-y-2 border-t md:border-t-0 border-[var(--ink-hairline)]">
+      <div class="text-xs font-mono-spec text-[var(--vermilion)] font-semibold">{t.install.step3Title}</div>
+      <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">{t.install.step3Desc}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[var(--ink-muted)]">
+    <div class="p-3.5 border border-[var(--ink-faint)] bg-[var(--paper-elevated)] font-mono-spec leading-relaxed">
+      {t.install.macosNote}
+    </div>
+    <div class="p-3.5 border border-[var(--vermilion)] bg-[var(--vermilion-soft)] text-[var(--ink)] leading-relaxed">
+      {t.install.securityNote}
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('copy-build-btn');
+  const pre = document.getElementById('build-cmd-pre');
+  btn?.addEventListener('click', async () => {
+    const text = pre?.textContent?.trim() || '';
+    try {
+      await navigator.clipboard.writeText(text);
+      const copied = btn.getAttribute('data-copied') || 'Copied';
+      const orig = btn.getAttribute('data-copy') || 'Copy';
+      btn.textContent = copied;
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1800);
+    } catch {
+      // ignore clipboard restrictions
+    }
+  });
+</script>

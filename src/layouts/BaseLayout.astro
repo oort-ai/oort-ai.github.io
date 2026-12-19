@@ -1,0 +1,62 @@
+---
+import { LOCALES, type Locale, type Translation } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  t: Translation;
+}
+
+const { locale, t } = Astro.props;
+const currentMeta = LOCALES.find((l) => l.code === locale) ?? LOCALES[0];
+const siteOrigin = 'https://oort-ai.github.io';
+const canonicalUrl = `${siteOrigin}${currentMeta.href}`;
+---
+
+<!doctype html>
+<html lang={currentMeta.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      LOCALES.map((item) => (
+        <link rel="alternate" hreflang={item.htmlLang} href={`${siteOrigin}${item.href}`} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteOrigin}/assets/plate-04-everyday.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="min-h-screen">
+    <slot />
+
+    <script>
+      // Subtle archival plate scroll reveal
+      const reveals = document.querySelectorAll('.plate-reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

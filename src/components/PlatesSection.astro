@@ -1,0 +1,155 @@
+---
+import type { Translation } from '../i18n';
+
+interface Props {
+  t: Translation;
+}
+
+const { t } = Astro.props;
+const items = t.plates.items;
+---
+
+<section id="plates" class="plate-reveal border-t-2 border-[var(--ink)] pt-10 pb-14 sm:pt-14 sm:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-end">
+    <div class="lg:col-span-7 space-y-2">
+      <div class="text-xs font-mono-spec tracking-widest uppercase text-[var(--vermilion)]">
+        {t.plates.kicker}
+      </div>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
+        {t.plates.title}
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+        {t.plates.intro}
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Specimen Selector Strip -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 border border-[var(--ink)] bg-[var(--paper-elevated)] mb-4" role="tablist">
+    {
+      items.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-plate-idx={idx}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class={`plate-tab text-left p-3.5 sm:p-4 transition-colors cursor-pointer border-[var(--ink-hairline)] ${
+            idx > 0 ? 'border-l' : ''
+          } ${idx >= 2 ? 'border-t lg:border-t-0' : ''}`}
+        >
+          <div class="flex items-center justify-between text-xs font-mono-spec mb-1">
+            <span class="plate-tab-fig font-semibold">{item.fig}</span>
+            <span class="plate-tab-dot w-2 h-2 rounded-full"></span>
+          </div>
+          <div class="text-xs sm:text-sm font-medium leading-snug line-clamp-2">{item.title}</div>
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Main Archival Plate Frame -->
+  <div class="border border-[var(--ink)] bg-[var(--paper-elevated)]">
+    <div class="px-4 py-2.5 border-b border-[var(--ink-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-spec">
+      <div class="flex items-center gap-3">
+        <span id="plate-active-fig" class="font-semibold text-[var(--vermilion)]">{items[0].fig}</span>
+        <span id="plate-active-title" class="font-sans font-medium text-[var(--ink)]">{items[0].title}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="plate-prev"
+          class="px-2 py-0.5 border border-[var(--ink-faint)] hover:border-[var(--ink)] transition-colors cursor-pointer"
+          aria-label="Previous plate"
+        >
+          ←
+        </button>
+        <span id="plate-counter" class="tabular-nums">01 / 0{items.length}</span>
+        <button
+          type="button"
+          id="plate-next"
+          class="px-2 py-0.5 border border-[var(--ink-faint)] hover:border-[var(--ink)] transition-colors cursor-pointer"
+          aria-label="Next plate"
+        >
+          →
+        </button>
+      </div>
+    </div>
+
+    <div class="p-3 sm:p-5 bg-[var(--paper-inset)]">
+      <div class="relative overflow-hidden border border-[var(--ink-faint)] bg-[#141416]">
+        {
+          items.map((item, idx) => (
+            <img
+              src={item.src}
+              alt={item.title}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              data-plate-img={idx}
+              class={`plate-img w-full h-auto block transition-opacity duration-300 ${
+                idx === 0 ? 'opacity-100 relative' : 'opacity-0 absolute inset-0 pointer-events-none'
+              }`}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="px-4 py-3.5 border-t border-[var(--ink-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <p id="plate-active-caption" class="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+        {items[0].caption}
+      </p>
+      <span class="text-xs font-mono-spec opacity-55 shrink-0">UNRETOUCHED CAPTURE</span>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ items }}>
+  let active = 0;
+  const tabs = document.querySelectorAll('.plate-tab');
+  const imgs = document.querySelectorAll('.plate-img');
+  const figEl = document.getElementById('plate-active-fig');
+  const titleEl = document.getElementById('plate-active-title');
+  const captionEl = document.getElementById('plate-active-caption');
+  const counterEl = document.getElementById('plate-counter');
+
+  function setPlate(index) {
+    active = (index + items.length) % items.length;
+    const current = items[active];
+
+    tabs.forEach((tab, i) => {
+      const isAct = i === active;
+      tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      tab.style.backgroundColor = isAct ? 'var(--ink)' : 'transparent';
+      tab.style.color = isAct ? 'var(--paper)' : 'var(--ink)';
+      const dot = tab.querySelector('.plate-tab-dot');
+      if (dot) dot.style.backgroundColor = isAct ? 'var(--vermilion)' : 'transparent';
+    });
+
+    imgs.forEach((img, i) => {
+      const isAct = i === active;
+      img.classList.toggle('opacity-100', isAct);
+      img.classList.toggle('relative', isAct);
+      img.classList.toggle('opacity-0', !isAct);
+      img.classList.toggle('absolute', !isAct);
+      img.classList.toggle('pointer-events-none', !isAct);
+    });
+
+    if (figEl) figEl.textContent = current.fig;
+    if (titleEl) titleEl.textContent = current.title;
+    if (captionEl) captionEl.textContent = current.caption;
+    if (counterEl) counterEl.textContent = `0${active + 1} / 0${items.length}`;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.getAttribute('data-plate-idx') || 0);
+      setPlate(idx);
+    });
+  });
+
+  document.getElementById('plate-prev')?.addEventListener('click', () => setPlate(active - 1));
+  document.getElementById('plate-next')?.addEventListener('click', () => setPlate(active + 1));
+
+  setPlate(0);
+</script>

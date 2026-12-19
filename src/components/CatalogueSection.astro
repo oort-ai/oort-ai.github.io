@@ -1,0 +1,97 @@
+---
+import type { Translation } from '../i18n';
+
+interface Props {
+  t: Translation;
+}
+
+const { t } = Astro.props;
+
+const providers = [
+  { name: 'OpenAI', tools: 'Web · Code', note: 'Responses & Chat Completions' },
+  { name: 'Anthropic', tools: 'Web · URL · Code', note: 'Extended thinking & prompt caching' },
+  { name: 'Google Gemini', tools: 'Web · URL · Code', note: 'Google AI Studio keys' },
+  { name: 'DeepSeek', tools: 'Web · URL', note: 'Reasoning & auto chat naming' },
+  { name: 'Qwen (DashScope)', tools: 'Web · URL · Code', note: 'Responses API supported' },
+  { name: 'GLM (Z.ai)', tools: 'Web', note: 'Standard & Coding Plan endpoint' },
+  { name: 'xAI (Grok)', tools: 'Web · Code', note: 'Grok on Responses API' },
+  { name: 'MiniMax / Kimi', tools: 'Web', note: 'Anthropic-style & Moonshot endpoints' },
+  { name: 'Ollama', tools: 'Local', note: 'On-device models, zero API key' },
+];
+---
+
+<section id="catalogue" class="plate-reveal border-t-2 border-[var(--ink)] pt-10 pb-14 sm:pt-14 sm:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-end">
+    <div class="lg:col-span-7 space-y-2">
+      <div class="text-xs font-mono-spec tracking-widest uppercase text-[var(--vermilion)]">
+        {t.catalogue.kicker}
+      </div>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
+        {t.catalogue.title}
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+        {t.catalogue.intro}
+      </p>
+    </div>
+  </div>
+
+  <!-- Core Instruments Grid -->
+  <div class="mb-10">
+    <div class="text-xs font-mono-spec tracking-widest uppercase pb-2 mb-0 opacity-70">
+      {t.catalogue.capabilitiesTitle}
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[var(--ink)] bg-[var(--paper-elevated)]">
+      {
+        t.catalogue.capabilities.map((cap, idx) => (
+          <div
+            class={`p-5 sm:p-6 space-y-2.5 border-[var(--ink-hairline)] ${idx > 0 ? 'border-t md:border-t-0' : ''} ${
+              idx >= 2 ? 'md:border-t' : ''
+            } ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx === 2 ? 'lg:border-t-0' : ''} ${
+              idx % 3 !== 0 ? 'lg:border-l' : 'lg:border-l-0'
+            }`}
+          >
+            <div class="text-xs font-mono-spec text-[var(--vermilion)] font-semibold">{cap.num}</div>
+            <h3 class="text-base font-semibold tracking-tight">{cap.title}</h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">{cap.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Astronomical Providers Catalogue Table -->
+  <div>
+    <div class="text-xs font-mono-spec tracking-widest uppercase pb-2 opacity-70">
+      {t.catalogue.providersTitle}
+    </div>
+    <div class="border border-[var(--ink)] bg-[var(--paper-elevated)] overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[520px]">
+        <thead>
+          <tr class="border-b border-[var(--ink)] text-xs font-mono-spec">
+            <th class="py-3 px-4 w-16 opacity-60">NO.</th>
+            <th class="py-3 px-4">{t.catalogue.colProvider}</th>
+            <th class="py-3 px-4">{t.catalogue.colTools}</th>
+            <th class="py-3 px-4">{t.catalogue.colNotes}</th>
+          </tr>
+        </thead>
+        <tbody class="text-xs sm:text-sm">
+          {
+            providers.map((p, i) => (
+              <tr class="border-b border-[var(--ink-hairline)] last:border-b-0 hover:bg-[var(--paper-inset)] transition-colors">
+                <td class="py-2.5 px-4 font-mono-spec text-xs opacity-55">0{i + 1}</td>
+                <td class="py-2.5 px-4 font-semibold">{p.name}</td>
+                <td class="py-2.5 px-4 font-mono-spec text-xs text-[var(--vermilion)]">{p.tools}</td>
+                <td class="py-2.5 px-4 text-[var(--ink-muted)]">{p.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <div class="px-4 py-3 border-t border-[var(--ink-hairline)] bg-[var(--paper-inset)] text-xs text-[var(--ink-muted)]">
+        {t.catalogue.providersNote}
+      </div>
+    </div>
+  </div>
+</section>

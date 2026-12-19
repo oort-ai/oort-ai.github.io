@@ -1,0 +1,221 @@
+---
+import type { Translation } from '../i18n';
+
+interface Props {
+  t: Translation;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="boundary" class="plate-reveal border-t-2 border-[var(--ink)] pt-10 pb-14 sm:pt-14 sm:pb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-end">
+    <div class="lg:col-span-7 space-y-2">
+      <div class="text-xs font-mono-spec tracking-widest uppercase text-[var(--vermilion)]">
+        {t.boundary.kicker}
+      </div>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-normal tracking-tight leading-tight">
+        {t.boundary.title}
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+        {t.boundary.intro}
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Archival Circuit Schematic -->
+  <div class="border border-[var(--ink)] bg-[var(--paper-elevated)] mb-6">
+    <div class="px-4 py-3 border-b border-[var(--ink-hairline)] flex flex-wrap items-center justify-between gap-3">
+      <span class="text-xs font-mono-spec tracking-wider uppercase opacity-75">{t.boundary.diagramTitle}</span>
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Simulate tool call">
+        <button type="button" data-sim="read" class="sim-btn font-mono-spec text-xs px-2.5 py-1 border border-[var(--ink)] cursor-pointer transition-colors">
+          rg "TODO"
+        </button>
+        <button type="button" data-sim="allow" class="sim-btn font-mono-spec text-xs px-2.5 py-1 border border-[var(--ink)] cursor-pointer transition-colors">
+          cargo test
+        </button>
+        <button type="button" data-sim="diff" class="sim-btn font-mono-spec text-xs px-2.5 py-1 border border-[var(--ink)] cursor-pointer transition-colors">
+          edit server.toml
+        </button>
+        <button type="button" data-sim="deny" class="sim-btn font-mono-spec text-xs px-2.5 py-1 border border-[var(--ink)] cursor-pointer transition-colors">
+          rm -rf .env
+        </button>
+      </div>
+    </div>
+
+    <!-- Archival Schematic SVG -->
+    <div class="p-4 sm:p-6 overflow-x-auto">
+      <svg viewBox="0 0 820 176" class="w-full min-w-[620px] h-auto block" fill="none">
+        <!-- Base connecting lines -->
+        <line id="edge-1" x1="130" y1="68" x2="188" y2="68" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" />
+        <line id="edge-2" x1="308" y1="68" x2="366" y2="68" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" />
+        <line id="edge-3" x1="530" y1="68" x2="588" y2="68" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" />
+        <line id="edge-4" x1="708" y1="68" x2="752" y2="68" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" />
+
+        <!-- Branch down to Human Diff Review -->
+        <path id="edge-human" d="M 448 92 L 448 142 L 588 142" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 3" />
+        <!-- Branch down to Reject -->
+        <path id="edge-deny" d="M 448 92 L 448 142 L 296 142" stroke="#151412" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 3" />
+
+        <!-- Node 1: TOOL CALL -->
+        <g id="node-1">
+          <rect x="12" y="44" width="118" height="48" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="71" y="72" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace" font-weight="600">{t.boundary.nodeRequest}</text>
+        </g>
+
+        <!-- Node 2: INVARIANTS -->
+        <g id="node-2">
+          <rect x="188" y="44" width="120" height="48" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="248" y="72" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace">{t.boundary.nodeInvariant}</text>
+        </g>
+
+        <!-- Node 3: RULES -->
+        <g id="node-3">
+          <rect x="366" y="44" width="164" height="48" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="448" y="72" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace">{t.boundary.nodeRules}</text>
+        </g>
+
+        <!-- Node 4: OS SANDBOX -->
+        <g id="node-4">
+          <rect x="588" y="44" width="120" height="48" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="648" y="72" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace">{t.boundary.nodeSandbox}</text>
+        </g>
+
+        <!-- Node 5: EXEC -->
+        <g id="node-exec">
+          <circle cx="776" cy="68" r="24" fill="#EAE4D6" stroke="#151412" stroke-width="1.4" />
+          <text x="776" y="72" text-anchor="middle" fill="#151412" font-size="10" font-family="ui-monospace, monospace" font-weight="700">{t.boundary.nodeExec}</text>
+        </g>
+
+        <!-- Lower Node: REJECT -->
+        <g id="node-deny">
+          <rect x="166" y="122" width="130" height="38" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="231" y="145" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace">AUTO-DENY</text>
+        </g>
+
+        <!-- Lower Node: HUMAN DIFF -->
+        <g id="node-human">
+          <rect x="588" y="122" width="176" height="38" fill="#EAE4D6" stroke="#151412" stroke-width="1.2" />
+          <text x="676" y="145" text-anchor="middle" fill="#151412" font-size="11" font-family="ui-monospace, monospace">{t.boundary.nodeHuman}</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Live Verdict Readout Strip -->
+    <div class="px-4 py-3 border-t border-[var(--ink-hairline)] bg-[var(--paper-inset)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-spec">
+      <span id="sim-verdict" class="font-semibold"></span>
+      <span id="sim-detail" class="opacity-80"></span>
+    </div>
+  </div>
+
+  <!-- 4 Numbered Archival Tier Columns -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--ink)] bg-[var(--paper-elevated)]">
+    {
+      t.boundary.tiers.map((tier, idx) => (
+        <div
+          class={`p-5 space-y-2.5 border-[var(--ink-hairline)] ${idx > 0 ? 'border-t sm:border-t-0' : ''} ${
+            idx % 2 === 1 ? 'sm:border-l' : ''
+          } ${idx >= 2 ? 'sm:border-t lg:border-t-0 lg:border-l' : ''}`}
+        >
+          <div class="flex items-center justify-between text-xs font-mono-spec">
+            <span class="text-[var(--vermilion)] font-semibold">{tier.code}</span>
+            <span class="opacity-65">{tier.latency}</span>
+          </div>
+          <h3 class="text-sm font-semibold">{tier.name}</h3>
+          <p class="text-xs leading-relaxed text-[var(--ink-muted)]">{tier.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const scenarios = {
+    read: {
+      edges: ['edge-1', 'edge-2', 'edge-3', 'edge-4'],
+      nodes: ['node-1', 'node-2', 'node-3', 'node-4', 'node-exec'],
+      color: '#1E6B4B',
+      verdict: 'ALLOW · 0 ms · 0 tokens',
+      detail: 'auto_readonly → read-only search bypasses prompt review',
+    },
+    allow: {
+      edges: ['edge-1', 'edge-2', 'edge-3', 'edge-4'],
+      nodes: ['node-1', 'node-2', 'node-3', 'node-4', 'node-exec'],
+      color: '#1E6B4B',
+      verdict: 'ALLOW · OS SANDBOX · 0 ms',
+      detail: 'workspace allow rule matched → executed inside OS sandbox',
+    },
+    diff: {
+      edges: ['edge-1', 'edge-2', 'edge-human'],
+      nodes: ['node-1', 'node-2', 'node-3', 'node-human'],
+      color: '#9A6414',
+      verdict: 'PAUSE · HUMAN DIFF REVIEW',
+      detail: 'file write gated → inline diff card awaits explicit approval',
+    },
+    deny: {
+      edges: ['edge-1', 'edge-2', 'edge-deny'],
+      nodes: ['node-1', 'node-2', 'node-3', 'node-deny'],
+      color: '#C83E2B',
+      verdict: 'REJECT · DENY WINS · 0 ms',
+      detail: 'global deny pattern matched → blocked before sandbox',
+    },
+  };
+
+  type SimKey = keyof typeof scenarios;
+
+  const allEdges = ['edge-1', 'edge-2', 'edge-3', 'edge-4', 'edge-human', 'edge-deny'];
+  const allNodes = ['node-1', 'node-2', 'node-3', 'node-4', 'node-exec', 'node-deny', 'node-human'];
+  const btns = document.querySelectorAll<HTMLButtonElement>('.sim-btn');
+  const verdictEl = document.getElementById('sim-verdict');
+  const detailEl = document.getElementById('sim-detail');
+
+  function runSim(key: SimKey) {
+    const s = scenarios[key];
+    if (!s) return;
+
+    btns.forEach((b) => {
+      const act = b.getAttribute('data-sim') === key;
+      b.style.backgroundColor = act ? 'var(--ink)' : 'transparent';
+      b.style.color = act ? 'var(--paper)' : 'var(--ink)';
+    });
+
+    allEdges.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const act = s.edges.includes(id);
+      el.setAttribute('stroke', act ? s.color : '#151412');
+      el.setAttribute('stroke-opacity', act ? '1' : '0.22');
+      el.setAttribute('stroke-width', act ? '2.4' : '1.4');
+    });
+
+    allNodes.forEach((id) => {
+      const g = document.getElementById(id);
+      if (!g) return;
+      const act = s.nodes.includes(id);
+      const shape = g.querySelector('rect, circle');
+      const text = g.querySelector('text');
+      if (shape) {
+        shape.setAttribute('stroke', act ? s.color : '#151412');
+        shape.setAttribute('stroke-width', act ? '2' : '1.2');
+        shape.setAttribute('fill', act ? '#F2EDE1' : '#EAE4D6');
+      }
+      if (text) {
+        text.setAttribute('fill', act ? s.color : '#151412');
+      }
+    });
+
+    if (verdictEl) {
+      verdictEl.textContent = s.verdict;
+      verdictEl.style.color = s.color;
+    }
+    if (detailEl) detailEl.textContent = s.detail;
+  }
+
+  btns.forEach((b) => {
+    b.addEventListener('click', () => runSim((b.getAttribute('data-sim') as SimKey) || 'read'));
+  });
+
+  runSim('diff');
+</script>

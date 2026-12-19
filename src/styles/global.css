@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #EAE4D6;
+    --paper-elevated: #F2EDE1;
+    --paper-inset: #E1DAC9;
+    --ink: #151412;
+    --ink-muted: #4A4740;
+    --ink-faint: rgba(21, 20, 18, 0.24);
+    --ink-hairline: rgba(21, 20, 18, 0.14);
+    --vermilion: #C83E2B;
+    --vermilion-soft: rgba(200, 62, 43, 0.10);
+    --pine: #1E6B4B;
+    --ochre: #9A6414;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    /* Subtle archival paper grain */
+    background-image: radial-gradient(rgba(21, 20, 18, 0.035) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  ::selection {
+    background: var(--vermilion);
+    color: var(--paper);
+  }
+}
+
+.font-editorial {
+  font-family: Georgia, "Iowan Old Style", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Hiragino Mincho ProN", serif;
+}
+
+.font-mono-spec {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+/* Slow mechanical observatory rotation */
+@keyframes slow-orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slow-orbit-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.orbit-ring-cw {
+  transform-origin: 200px 160px;
+  animation: slow-orbit-cw 140s linear infinite;
+}
+
+.orbit-ring-ccw {
+  transform-origin: 200px 160px;
+  animation: slow-orbit-ccw 200s linear infinite;
+}
+
+/* Scroll reveal */
+.plate-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plate-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring-cw,
+  .orbit-ring-ccw {
+    animation: none;
+  }
+  .plate-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
