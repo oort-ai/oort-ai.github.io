@@ -26,7 +26,7 @@ const t = getTranslation(locale);
             <path d="M5.636 18.364A9 9 0 0 0 18.364 5.636" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.32" />
             <path d="M15.182 8.818A4.5 4.5 0 0 1 8.818 15.182" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
           </svg>
-          <span>{t.nav.mastheadLeft}</span>
+          <span class="text-sm tracking-tight">Oort</span>
         </a>
       </div>
 
@@ -47,8 +47,7 @@ const t = getTranslation(locale);
     </header>
 
     <!-- Language Strip -->
-    <div class="py-2.5 border-b border-[var(--ink-hairline)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-spec">
-      <span class="opacity-55">EDITION // MULTILINGUAL</span>
+    <div class="py-2.5 border-b border-[var(--ink-hairline)] flex flex-wrap items-center justify-end gap-2 text-xs font-mono-spec">
       <div class="flex flex-wrap items-center gap-1" role="navigation" aria-label="Language switcher">
         {
           LOCALES.map((item) => {
