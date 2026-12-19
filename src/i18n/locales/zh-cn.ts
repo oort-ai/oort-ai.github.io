@@ -46,7 +46,7 @@ export const zhCn: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: '实机动态演示',
         caption: '从 Everyday 模式流式生成交互卡片、点击图表节点、查看 Memory Notebook 和 My Bots，到切换 Workbench 并审阅 Plan v1。',
       },

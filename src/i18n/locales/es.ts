@@ -46,7 +46,7 @@ export const es: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: 'Recorrido completo (animado)',
         caption: 'Tarjetas en streaming en modo Everyday, nodos clicables, Memory Notebook y My Bots, cambio a Workbench y revisión de Plan v1.',
       },

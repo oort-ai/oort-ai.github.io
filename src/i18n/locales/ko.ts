@@ -46,7 +46,7 @@ export const ko: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: '기능 투어 (애니메이션)',
         caption: 'Everyday 모드 카드 스트리밍, 다이어그램 노드 클릭, Memory Notebook·My Bots 탐색, Workbench 전환 및 Plan v1 승인 흐름.',
       },

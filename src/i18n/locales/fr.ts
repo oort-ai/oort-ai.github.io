@@ -46,7 +46,7 @@ export const fr: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: 'Visite guidée (animée)',
         caption: 'Cartes interactives en streaming, nœuds de diagramme cliquables, Memory Notebook & My Bots, passage en Workbench et revue Plan v1.',
       },

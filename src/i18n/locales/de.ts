@@ -46,7 +46,7 @@ export const de: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: 'Funktions-Tour (animiert)',
         caption: 'Streaming-Karten im Everyday-Modus, klickbare Diagramm-Knoten, Memory Notebook & My Bots, Wechsel zur Workbench und Plan-v1-Prüfung.',
       },

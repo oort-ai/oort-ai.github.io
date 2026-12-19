@@ -46,7 +46,7 @@ export const ja: Translation = {
       },
       {
         fig: 'FIG. 03',
-        src: '/assets/demo-tour.gif',
+        src: '/assets/demo-tour.gif?v=2',
         title: '機能ツアー（アニメーション）',
         caption: 'Everyday モードでのカード生成、図解ノードのクリック、Memory Notebook・My Bots 確認から、Workbench 切替と Plan v1 承認まで。',
       },
