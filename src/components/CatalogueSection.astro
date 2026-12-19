@@ -37,31 +37,39 @@ const providers = [
     </div>
   </div>
 
-  <!-- Core Instruments Grid -->
-  <div class="mb-10">
-    <div class="text-xs font-mono-spec tracking-widest uppercase pb-2 mb-0 opacity-70">
+  <!-- 8-Item Detailed Feature Breakdown (2-column archival grid) -->
+  <div class="mb-12">
+    <div class="text-xs font-mono-spec tracking-widest uppercase pb-2 opacity-70">
       {t.catalogue.capabilitiesTitle}
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[var(--ink)] bg-[var(--paper-elevated)]">
+    <div class="grid grid-cols-1 md:grid-cols-2 border border-[var(--ink)] bg-[var(--paper-elevated)]">
       {
         t.catalogue.capabilities.map((cap, idx) => (
           <div
-            class={`p-5 sm:p-6 space-y-2.5 border-[var(--ink-hairline)] ${idx > 0 ? 'border-t md:border-t-0' : ''} ${
-              idx >= 2 ? 'md:border-t' : ''
-            } ${idx % 2 === 1 ? 'md:border-l' : ''} ${idx === 2 ? 'lg:border-t-0' : ''} ${
-              idx % 3 !== 0 ? 'lg:border-l' : 'lg:border-l-0'
-            }`}
+            class={`p-5 sm:p-6 flex flex-col justify-between gap-4 border-[var(--ink-hairline)] ${
+              idx > 0 ? 'border-t' : ''
+            } ${idx === 1 ? 'md:border-t-0' : ''} ${idx % 2 === 1 ? 'md:border-l' : ''}`}
           >
-            <div class="text-xs font-mono-spec text-[var(--vermilion)] font-semibold">{cap.num}</div>
-            <h3 class="text-base font-semibold tracking-tight">{cap.title}</h3>
-            <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">{cap.desc}</p>
+            <div class="space-y-2">
+              <div class="text-xs font-mono-spec text-[var(--vermilion)] font-semibold">{cap.num}</div>
+              <h3 class="text-base sm:text-lg font-semibold tracking-tight">{cap.title}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">{cap.desc}</p>
+            </div>
+            <ul class="pt-3 border-t border-[var(--ink-hairline)] space-y-1 text-xs font-mono-spec text-[var(--ink-muted)] list-none p-0 m-0">
+              {cap.highlights.map((h) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-[var(--vermilion)] select-none">—</span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }
     </div>
   </div>
 
-  <!-- Astronomical Providers Catalogue Table -->
+  <!-- Supported Providers Table -->
   <div>
     <div class="text-xs font-mono-spec tracking-widest uppercase pb-2 opacity-70">
       {t.catalogue.providersTitle}

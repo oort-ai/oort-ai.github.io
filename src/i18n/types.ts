@@ -37,6 +37,7 @@ export interface CapabilityItem {
   num: string;
   title: string;
   desc: string;
+  highlights: string[];
 }
 
 export interface Translation {
